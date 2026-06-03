@@ -1,0 +1,14 @@
+services:
+  openclaw:
+    image: openclaw/core:latest  # 2026.4 稳定版
+    container_name: openclaw_agent
+    volumes:
+      - ./data:/app/data         # 存放 Agent 的记忆和配置
+      - ~/Downloads:/app/inbox   # 让 Agent 能读取你的下载文件夹处理文件
+    environment:
+      - LLM_PROVIDER=ollama
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - CLAW_SECURE_MODE=true    # 开启 2026 安全补丁模式
+    ports:
+      - "127.0.0.1:4000:4000"    # 仅允许本地访问 Web 面板
+    restart: unless-stopped
